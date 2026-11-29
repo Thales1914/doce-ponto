@@ -71,6 +71,25 @@ test('catálogo público mostra só ativos e esconde saldo; DELETE é exclusão 
   assert.ok(admin.find((p) => p.id === a.id).quantidade_disponivel === 5);
 });
 
+test('foto do produto aceita caminho do site ou https, aparece no catálogo e pode ser removida', async () => {
+  const local = await criarProduto({ nome: 'Brownie', imagem_url: '/produtos/brownie-tradicional.webp' });
+  assert.equal(local.status, 201);
+  assert.equal(local.body.imagem_url, '/produtos/brownie-tradicional.webp');
+  const publico = (await ctx.api('GET', '/produtos')).body.find((p) => p.id === local.body.id);
+  assert.equal(publico.imagem_url, '/produtos/brownie-tradicional.webp');
+
+  const externa = await ctx.api('PUT', `/produtos/${local.body.id}`, {
+    token: ctx.token, body: { imagem_url: 'https://images.exemplo.com/brownie.webp' },
+  });
+  assert.equal(externa.body.imagem_url, 'https://images.exemplo.com/brownie.webp');
+  const removida = await ctx.api('PUT', `/produtos/${local.body.id}`, { token: ctx.token, body: { imagem_url: '' } });
+  assert.equal(removida.body.imagem_url, null);
+
+  for (const invalida of ['http://inseguro.com/a.jpg', 'javascript:alert(1)', '/../segredo.webp', '/produtos/a.svg']) {
+    assert.equal((await criarProduto({ imagem_url: invalida })).status, 400, invalida);
+  }
+});
+
 test('entrada, saída e ajuste atualizam o saldo e registram saldo anterior/posterior', async () => {
   const { id } = (await criarProduto({ nome: 'Trufa' })).body;
   const mov = (body) => ctx.api('POST', '/estoque/movimentacao', { token: ctx.token, body: { produto_id: id, ...body } });

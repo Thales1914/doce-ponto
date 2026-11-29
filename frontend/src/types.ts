@@ -2,6 +2,7 @@ export type Product = {
   id: number;
   nome: string;
   descricao: string | null;
+  imagem_url?: string | null;
   preco: number;
   quantidade_disponivel: number;
   ativo: boolean;

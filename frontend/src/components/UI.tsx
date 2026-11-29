@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertCircle, ArrowLeft, ArrowRight, LoaderCircle, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ApiError, errorMessage } from '../lib/api';
@@ -169,6 +169,31 @@ export function Modal({
       </div>
       {children}
     </dialog>
+  );
+}
+/** Foto do produto; sem foto (ou se o arquivo falhar) mostra a ilustração padrão. */
+export function ProductPhoto({
+  src,
+  alt,
+  variant = 0,
+  className = 'product-photo',
+}: {
+  src?: string | null;
+  alt: string;
+  variant?: number;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState<string | null>(null);
+  if (!src || failed === src) return <SweetArt variant={variant} />;
+  return (
+    <img
+      className={className}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(src)}
+    />
   );
 }
 export function SweetArt({ variant = 0 }: { variant?: number }) {

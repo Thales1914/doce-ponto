@@ -4,7 +4,7 @@ import { ArrowRight, Check, Heart, Plus, Search, ShoppingBag, Sparkles } from 'l
 import { useResource } from '../lib/useResource';
 import { money } from '../lib/format';
 import { useCart } from '../context/Cart';
-import { Empty, ErrorNotice, Loading, SweetArt } from '../components/UI';
+import { Empty, ErrorNotice, Loading, ProductPhoto, SweetArt } from '../components/UI';
 import type { Product } from '../types';
 
 export default function Catalog() {
@@ -91,7 +91,11 @@ export default function Catalog() {
                     return (
                       <article className="product-card" key={product.id}>
                         <div className={`product-art tone-${index % 3}`}>
-                          <SweetArt variant={index} />
+                          <ProductPhoto
+                            src={product.imagem_url}
+                            alt={product.nome}
+                            variant={index}
+                          />
                           <span className="product-tag">Um toque de doçura</span>
                         </div>
                         <div className="product-copy">

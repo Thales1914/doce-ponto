@@ -4,7 +4,7 @@ const produtoModel = require('../models/produtoModel');
 const { aplicarMovimentacao } = require('./estoqueService');
 
 // Visão pública do catálogo: sem saldo de estoque
-const publico = ({ id, nome, descricao, preco }) => ({ id, nome, descricao, preco });
+const publico = ({ id, nome, descricao, preco, imagem_url }) => ({ id, nome, descricao, preco, imagem_url });
 
 /** Visitantes veem só produtos ativos (sem estoque); a admin vê tudo e pode filtrar. */
 async function listar({ isAdmin, ativo, busca }) {

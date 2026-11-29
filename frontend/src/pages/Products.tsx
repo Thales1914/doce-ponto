@@ -4,7 +4,15 @@ import { useAuth } from '../context/Auth';
 import { useResource } from '../lib/useResource';
 import { api, ApiError } from '../lib/api';
 import { money, parsePrice } from '../lib/format';
-import { PageHeader, ErrorNotice, Loading, Empty, Success, Modal } from '../components/UI';
+import {
+  PageHeader,
+  ErrorNotice,
+  Loading,
+  Empty,
+  Success,
+  Modal,
+  ProductPhoto,
+} from '../components/UI';
 import type { Product } from '../types';
 
 export default function Products() {
@@ -44,6 +52,7 @@ export default function Products() {
         body: {
           nome,
           descricao: String(form.get('descricao')).trim() || null,
+          imagem_url: String(form.get('imagem_url')).trim() || null,
           preco,
           ativo: form.get('ativo') === 'on',
           ...(!selected && { quantidade_disponivel: Number(form.get('quantidade')) }),
@@ -118,11 +127,19 @@ export default function Products() {
                 <tbody>
                   {products.map((p) => (
                     <tr key={p.id}>
-                      <td>
-                        <strong>{p.nome}</strong>
-                        <small className="product-description">
-                          {p.descricao || 'Sem descrição'}
-                        </small>
+                      <td className="product-cell">
+                        <ProductPhoto
+                          src={p.imagem_url}
+                          alt=""
+                          variant={p.id}
+                          className="product-thumb"
+                        />
+                        <span>
+                          <strong>{p.nome}</strong>
+                          <small className="product-description">
+                            {p.descricao || 'Sem descrição'}
+                          </small>
+                        </span>
                       </td>
                       <td>{money(p.preco)}</td>
                       <td>{p.quantidade_disponivel} un.</td>
@@ -174,6 +191,18 @@ export default function Products() {
                   rows={3}
                   defaultValue={selected?.descricao || ''}
                 />
+              </label>
+              <label>
+                Foto <span className="optional">(opcional)</span>
+                <input
+                  name="imagem_url"
+                  maxLength={500}
+                  placeholder="/produtos/brigadeiro.webp ou https://..."
+                  defaultValue={selected?.imagem_url || ''}
+                />
+                <small className="field-hint">
+                  Endereço da imagem: um arquivo em /produtos/ do site ou um link https.
+                </small>
               </label>
               <div className="form-grid">
                 <label>

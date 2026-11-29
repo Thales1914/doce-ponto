@@ -1,4 +1,4 @@
-const COLUNAS = 'id, nome, descricao, preco, quantidade_disponivel, ativo, criado_em, atualizado_em';
+const COLUNAS = 'id, nome, descricao, preco, imagem_url, quantidade_disponivel, ativo, criado_em, atualizado_em';
 
 const list = async (db, { ativo, busca } = {}) => {
   const where = [];
@@ -31,10 +31,10 @@ const findByIds = async (db, ids) => {
   return rows;
 };
 
-const create = async (db, { nome, descricao, preco, ativo }) => {
+const create = async (db, { nome, descricao, preco, imagem_url, ativo }) => {
   const { rows } = await db.query(
-    `INSERT INTO produtos (nome, descricao, preco, ativo) VALUES ($1, $2, $3, $4) RETURNING ${COLUNAS}`,
-    [nome, descricao ?? null, preco, ativo],
+    `INSERT INTO produtos (nome, descricao, preco, imagem_url, ativo) VALUES ($1, $2, $3, $4, $5) RETURNING ${COLUNAS}`,
+    [nome, descricao ?? null, preco, imagem_url ?? null, ativo],
   );
   return rows[0];
 };
@@ -42,7 +42,7 @@ const create = async (db, { nome, descricao, preco, ativo }) => {
 const update = async (db, id, campos) => {
   const sets = [];
   const params = [id];
-  for (const col of ['nome', 'descricao', 'preco', 'ativo']) {
+  for (const col of ['nome', 'descricao', 'preco', 'imagem_url', 'ativo']) {
     if (campos[col] !== undefined) {
       params.push(campos[col]);
       sets.push(`${col} = $${params.length}`);

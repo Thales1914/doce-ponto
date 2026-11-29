@@ -1,8 +1,15 @@
 const { z, id, money, pagination, boolQuery, dateStr, optionalText, periodoValido, erroPeriodo } = require('./common');
 
+// Foto: arquivo servido pelo próprio site (/produtos/...) ou endereço https de outro serviço.
+const imagemUrl = optionalText(500).refine(
+  (v) => v == null || /^\/produtos\/[\w.-]+\.(webp|jpe?g|png|avif)$/i.test(v) || /^https:\/\/[^\s"'<>]+$/i.test(v),
+  'Use um endereço https ou um arquivo em /produtos/.',
+);
+
 const criar = z.object({
   nome: z.string().trim().min(1).max(120),
   descricao: optionalText(2000),
+  imagem_url: imagemUrl,
   preco: money({ allowZero: true }),
   quantidade_disponivel: z.number().int().min(0).max(1_000_000).default(0),
   ativo: z.boolean().default(true),
@@ -13,6 +20,7 @@ const atualizar = z
   .object({
     nome: z.string().trim().min(1).max(120),
     descricao: optionalText(2000),
+    imagem_url: imagemUrl,
     preco: money({ allowZero: true }),
     ativo: z.boolean(),
   })

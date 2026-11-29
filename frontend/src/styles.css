@@ -2128,3 +2128,26 @@ dd {
     scroll-behavior: auto !important;
   }
 }
+
+/* Fotos dos produtos */
+.product-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.product-cell .sweet-art,
+.product-thumb {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f0e6dc;
+}
