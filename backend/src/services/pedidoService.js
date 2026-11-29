@@ -83,13 +83,17 @@ async function listar(filtros) {
 }
 
 async function montarDetalhes(db, pedido) {
-  // Com o pool as consultas rodam em paralelo; numa transação o cliente as enfileira.
-  const [cliente, itens, historico, observacoes] = await Promise.all([
-    pedidoModel.findCliente(db, pedido.cliente_id),
-    pedidoModel.findItens(db, pedido.id),
-    pedidoModel.findHistorico(db, pedido.id),
-    pedidoModel.findObservacoes(db, pedido.id),
-  ]);
+  const consultas = [
+    () => pedidoModel.findCliente(db, pedido.cliente_id),
+    () => pedidoModel.findItens(db, pedido.id),
+    () => pedidoModel.findHistorico(db, pedido.id),
+    () => pedidoModel.findObservacoes(db, pedido.id),
+  ];
+  // Com o pool, as consultas rodam em paralelo em conexões diferentes. Numa transação há
+  // uma só conexão, e o pg não aceita (e removerá na v9) consultas simultâneas nela.
+  const [cliente, itens, historico, observacoes] = db === pool
+    ? await Promise.all(consultas.map((consulta) => consulta()))
+    : await consultas.reduce(async (anteriores, consulta) => [...(await anteriores), await consulta()], []);
   const { estoque_baixado, cliente_id, ...dados } = pedido;
   return {
     ...dados,

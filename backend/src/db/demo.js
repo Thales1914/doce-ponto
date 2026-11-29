@@ -27,13 +27,13 @@ const escolher = (lista) => lista[Math.floor(aleatorio() * lista.length)];
 const entre = (min, max) => min + Math.floor(aleatorio() * (max - min + 1));
 
 const CLIENTES = [
-  ['Mariana Alves', '(11) 98123-4501'], ['Rafael Souza', '(11) 97456-1102'],
-  ['Juliana Costa', '(11) 99812-7703'], ['Bruno Oliveira', '(11) 98765-2204'],
-  ['Camila Ferreira', '(11) 96543-8805'], ['Lucas Martins', '(11) 99231-4406'],
-  ['Fernanda Lima', '(11) 98002-1507'], ['Gabriel Rocha', '(11) 97311-6608'],
-  ['Patrícia Gomes', '(11) 99678-2309'], ['Thiago Ribeiro', '(11) 98455-9010'],
-  ['Aline Carvalho', '(11) 97120-3411'], ['Diego Almeida', '(11) 99904-5612'],
-  ['Larissa Mendes', '(11) 98377-7813'], ['Renata Barbosa', '(11) 96688-0914'],
+  ['Mariana Alves', '(85) 98123-4501'], ['Rafael Souza', '(85) 97456-1102'],
+  ['Juliana Costa', '(85) 99812-7703'], ['Bruno Oliveira', '(85) 98765-2204'],
+  ['Camila Ferreira', '(85) 96543-8805'], ['Lucas Martins', '(85) 99231-4406'],
+  ['Fernanda Lima', '(85) 98002-1507'], ['Gabriel Rocha', '(85) 97311-6608'],
+  ['Patrícia Gomes', '(85) 99678-2309'], ['Thiago Ribeiro', '(85) 98455-9010'],
+  ['Aline Carvalho', '(85) 97120-3411'], ['Diego Almeida', '(85) 99904-5612'],
+  ['Larissa Mendes', '(85) 98377-7813'], ['Renata Barbosa', '(85) 96688-0914'],
 ];
 const OBSERVACOES = [
   'Para o aniversário de 7 anos da minha filha.', 'Retirada às 15h, por favor.',
@@ -42,8 +42,8 @@ const OBSERVACOES = [
 ];
 const FORMAS = ['pix', 'pix', 'pix', 'dinheiro', 'cartão'];
 const RESTAURANTES = [
-  ['Café Grão Dourado', '(11) 3456-7801'], ['Padaria Pão Quente', '(11) 3221-4402'],
-  ['Bistrô Sabor da Vila', '(11) 3987-1203'],
+  ['Café Grão Dourado', '(85) 3456-7801'], ['Padaria Pão Quente', '(85) 3221-4402'],
+  ['Bistrô Sabor da Vila', '(85) 3987-1203'],
 ];
 const SAIDAS = [
   [20, 'Chocolate em pó e granulado', 'Insumos', 286.4], [19, 'Forminhas e caixas de presente', 'Embalagens', 148.9],
